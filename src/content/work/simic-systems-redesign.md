@@ -14,6 +14,8 @@ tags:
   - Canvas
 ---
 
+> **Update, December 2026:** the store has closed and simic.systems is offline. The write-up below describes it as it was when it was running, and the [code](https://github.com/JacobBanghart/simic-systems-home) is still on GitHub.
+
 ## Why Redesign
 
 The first version of Simic Systems worked. It sold product, checkout was solid, the catalog was accurate. But it looked like every other dark-mode Material UI app: default MUI components, a stock dark palette, nothing that said "this is a card shop built by someone who cares about the game." For a store competing against marketplaces with zero brand identity, looking generic is its own kind of invisible.
@@ -50,4 +52,4 @@ The header went from a standard MUI app bar to a slim, sticky, blurred nav with 
 
 Seventeen files and a full token system is a lot to land in one commit. In hindsight, splitting the token/theme groundwork from the component-by-component restyle would have made the diff easier to review, even against myself a day later. The white-background removal also only runs client-side right now, which means the very first paint briefly shows the white-boxed original before the cutout kicks in. Pre-processing catalog images at upload time instead of at render time is the obvious next step, and it's already on the list.
 
-The store looks like it was designed on purpose now instead of assembled from defaults. Take a look at [simic.systems](https://simic.systems/).
+The store ended up looking like it was designed on purpose instead of assembled from defaults.

@@ -15,11 +15,13 @@ tags:
   - E-Commerce
 ---
 
+> **Update, December 2026:** the store has closed and simic.systems is offline. The write-up below describes it as it was when it was running, and the [code](https://github.com/JacobBanghart/simic-systems-home) is still on GitHub.
+
 ## Why I Built This
 
 I've been collecting and playing Magic: The Gathering for a long time, and I started buying and reselling sealed product on the side. The trading card market is a mess to sell into. Marketplaces bury you in fees, listings are full of mystery-condition items, and prices swing depending on which platform you're looking at. I wanted a storefront that was just mine: straightforward pricing, only factory-sealed product, and a checkout flow I actually trust.
 
-That's [Simic Systems](https://simic.systems/): a storefront for sealed Magic: The Gathering, and now Avatar: The Last Airbender and Marvel Universe, booster boxes, bundles, and Commander decks.
+That's Simic Systems: a storefront for sealed Magic: The Gathering, and now Avatar: The Last Airbender and Marvel Universe, booster boxes, bundles, and Commander decks.
 
 ## What It Does
 
@@ -53,6 +55,6 @@ A few decisions felt worth making deliberately instead of defaulting into. There
 
 I keep a `DEFERRED.md` file in the repo where I write down features I considered and talked myself out of, along with why. It's kept scope honest. Orders over $250 require a signature on delivery, since sealed product is genuinely valuable and a lost package on a high-dollar order is a bad day. That's a small tradeoff in delivery friction for a lot less risk.
 
-## Where It's Headed
+## Where It Ended Up
 
-The catalog is intentionally small right now: current and recent Magic sets plus a couple of crossover products. As it grows, some of the deferred ideas will start to make more sense, things like recently-viewed products or back-in-stock notifications. For now, the goal was a store that's fast, honest about what's in stock, and doesn't get in its own way. If you play Magic and want sealed product from someone who actually shuffles a deck, take a look at [simic.systems](https://simic.systems/).
+The catalog stayed small on purpose: current and recent Magic sets plus a couple of crossover products. The goal was a store that was fast, honest about what was in stock, and didn't get in its own way. I closed it in December 2026.
