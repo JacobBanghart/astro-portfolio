@@ -22,7 +22,9 @@ jobs:
       - name: Compute next version
         id: version
         run: |
-          LAST_TAG=$(git describe --tags --abbrev=0)
+          # The highest tag, not the nearest one: after the history rewrite
+          # git describe finds an older tag and reuses its successor.
+          LAST_TAG=$(git tag --sort=-v:refname | sed -n 1p)
           LAST_COMMIT=$(git log -1 --pretty=%B)
           NEXT_TAG=$(python3 next_version.py "${LAST_TAG}" "${LAST_COMMIT}")
           echo "next_tag=${NEXT_TAG}" >> "$GITHUB_OUTPUT"
