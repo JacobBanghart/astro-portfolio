@@ -1,9 +1,24 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-const snippet = `Row(gap: 8) {
-    TextField(draft, placeholder: "New note", on_submit: add, fill: true)
-    Button("Add", action: add)
+const snippet = `ferrotwin::screen! {
+    pub struct Notes { draft: String, notes: Vec<String> }
+
+    impl Notes {
+        fn add(&mut self) {
+            self.notes.push(std::mem::take(&mut self.draft));
+        }
+    }
+
+    view {
+        Column(gap: 12, padding: 16) {
+            Row(gap: 8) {
+                TextField(draft, placeholder: "New note", on_submit: add, fill: true)
+                Button("Add", action: add)
+            }
+            List(notes) |note| { Text(note) }
+        }
+    }
 }`;
 ---
 
@@ -30,55 +45,67 @@ const snippet = `Row(gap: 8) {
   </section>
 
   <section class="block">
-    <h2>Back to Safety and ferrotwin</h2>
-    <div class="split">
+    <h2>ferrotwin</h2>
+    <div class="two">
       <div>
         <p>
-          Back to Safety takes a caregiver through a 15-minute search when
-          someone with dementia goes missing, with a 911 script ready to read.
-          It's in beta on Google Play.
+          I was maintaining the same app twice, in Kotlin and in Swift, so I
+          built ferrotwin. You write a screen once in Rust and get SwiftUI on
+          iOS and Jetpack Compose on Android. It was called twinui until that
+          name turned out to be taken.
         </p>
-        <p>
-          I was maintaining it twice, in Kotlin and in Swift, so I built <strong
-            >ferrotwin</strong
-          >. You write a screen once in Rust and get SwiftUI and Jetpack
-          Compose. It was called twinui until that name turned out to be taken.
-        </p>
-        <blockquote>
-          I want to really really really understand why there are only crappy ui
-          frameworks for cross compatible rust to android and ios
-          <footer>Me, before starting it</footer>
-        </blockquote>
         <p class="links">
-          <a href="https://backtosafety.app">backtosafety.app</a>
-          <a href="/work/back-to-safety/">Write-up</a>
           <a href="https://github.com/JacobBanghart/ferrotwin"
             >ferrotwin on GitHub</a
           >
         </p>
       </div>
-      <div class="phones">
-        <figure>
-          <img
-            src="/assets/home/bts-ios.webp"
-            width="480"
-            height="795"
-            alt="The Back to Safety home screen on an iPhone, with a red Start Emergency Search button"
-          />
-          <figcaption>iOS (SwiftUI)</figcaption>
-        </figure>
-        <figure>
-          <img
-            src="/assets/home/bts-android.webp"
-            width="480"
-            height="795"
-            alt="The same home screen on Android"
-          />
-          <figcaption>Android (Compose)</figcaption>
-        </figure>
-      </div>
+      <blockquote>
+        I want to really really really understand why there are only crappy ui
+        frameworks for cross compatible rust to android and ios
+        <footer>Me, before starting it</footer>
+      </blockquote>
     </div>
     <pre><code>{snippet}</code></pre>
+  </section>
+
+  <section class="block split">
+    <div>
+      <h2>Back to Safety</h2>
+      <p>
+        The app I was maintaining twice. It takes a caregiver through a
+        15-minute search when someone with dementia goes missing, with a 911
+        script ready to read.
+      </p>
+      <p>
+        Every screen is now written once, in ferrotwin. It's in beta on Google
+        Play.
+      </p>
+      <p class="links">
+        <a href="https://backtosafety.app">backtosafety.app</a>
+        <a href="/work/back-to-safety/">Write-up</a>
+      </p>
+    </div>
+    <div class="phones">
+      <figure>
+        <img
+          src="/assets/home/bts-ios.webp"
+          width="480"
+          height="795"
+          alt="The Back to Safety home screen on an iPhone, with a red Start Emergency Search button"
+        />
+        <figcaption>iOS (SwiftUI)</figcaption>
+      </figure>
+      <figure>
+        <img
+          src="/assets/home/bts-android.webp"
+          width="480"
+          height="795"
+          alt="The same home screen on Android"
+        />
+        <figcaption>Android (Compose)</figcaption>
+      </figure>
+    </div>
   </section>
 
   <section class="block split">
@@ -104,37 +131,16 @@ const snippet = `Row(gap: 8) {
     </figure>
   </section>
 
-  <section class="block split">
-    <div>
-      <h2>Magic and Simic Systems</h2>
-      <p>
-        Off work I play a lot of Magic: The Gathering and sometimes stream on
-        Twitch. I also ran Simic Systems, an online store for sealed Magic
-        product, until I closed it in December 2026.
-      </p>
-      <p class="links">
-        <a href="/work/simic-systems/">How I built the store</a>
-        <a href="/work/simic-systems-redesign/">The redesign</a>
-      </p>
-    </div>
-    <figure>
-      <img
-        src="/assets/home/simic.webp"
-        width="800"
-        height="500"
-        loading="lazy"
-        alt="The Simic Systems store, with a grid of sealed Magic booster boxes"
-      />
-      <figcaption>Simic Systems, closed</figcaption>
-    </figure>
-  </section>
-
   <section class="block split small">
     <div>
       <p>
         I also made <a href="https://nobslabels.com">No BS Labels</a>, a free
         label maker for thermal printers. That was just something that pissed me
         off.
+      </p>
+      <p>
+        Off work I play a lot of Magic: The Gathering and sometimes stream on
+        Twitch.
       </p>
       <p>
         AI coding agents built this site. I turned down a lot of designs before
@@ -225,7 +231,6 @@ const snippet = `Row(gap: 8) {
     }
 
     pre {
-      white-space: pre-wrap;
       font-size: 13px;
     }
   }
