@@ -51,8 +51,7 @@ const snippet = `ferrotwin::screen! {
         <p>
           I was maintaining the same app twice, in Kotlin and in Swift, so I
           built ferrotwin. You write a screen once in Rust and get SwiftUI on
-          iOS and Jetpack Compose on Android. It was called twinui until that
-          name turned out to be taken.
+          iOS and Jetpack Compose on Android.
         </p>
         <p class="links">
           <a href="https://github.com/JacobBanghart/ferrotwin"
@@ -60,11 +59,12 @@ const snippet = `ferrotwin::screen! {
           >
         </p>
       </div>
-      <blockquote>
-        I want to really really really understand why there are only crappy ui
-        frameworks for cross compatible rust to android and ios
-        <footer>Me, before starting it</footer>
-      </blockquote>
+      <p class="why">
+        I wanted to understand why cross-platform UI in Rust was so crappy. Most
+        frameworks either wrap a web page or draw their own version of every
+        button. I wanted the iPhone's real button on an iPhone, and Android's on
+        Android.
+      </p>
     </div>
     <pre><code>{snippet}</code></pre>
   </section>
@@ -215,16 +215,10 @@ const snippet = `ferrotwin::screen! {
     color: var(--text);
   }
 
-  blockquote {
-    margin: 0 0 14px;
+  .why {
     padding-left: 14px;
     border-left: 3px solid var(--line-strong);
     color: var(--muted);
-  }
-
-  blockquote footer {
-    margin-top: 4px;
-    font-size: 14px;
   }
 
   pre {
