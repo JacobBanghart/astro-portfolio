@@ -1,7 +1,7 @@
 ---
 title: Simic Systems
 publishDate: 2026-07-08 00:20:00
-img: /assets/simic-home.png
+img: /assets/simic-home.webp
 img_alt: The Simic Systems homepage showing the product grid of sealed Magic The Gathering booster displays
 description: |
   Building a real e-commerce storefront for selling sealed Magic cards, from Stripe checkout to Cloudflare Workers
@@ -27,15 +27,15 @@ That's Simic Systems: a storefront for sealed Magic: The Gathering, and now Avat
 
 It's a small, focused catalog store. You land on the homepage, browse a grid of sealed products with live pricing and stock counts, search or sort, and check out through Stripe.
 
-![Simic Systems homepage with product grid](/assets/simic-home.png)
+![Simic Systems homepage with product grid](/assets/simic-home.webp)
 
 Click into a product and you get a full detail page: description, price, live availability, and an add-to-cart button. These pages are server-rendered and indexable, which matters for a small store trying to show up in search at all.
 
-![Simic Systems product detail page for a Lorwyn Eclipsed Collector Booster Display](/assets/simic-product.png)
+![Simic Systems product detail page for a Lorwyn Eclipsed Collector Booster Display](/assets/simic-product.webp)
 
 Cart state lives in a React context that persists across the site. Checkout is a real Stripe Checkout session, so I never touch card data. There's a contact form with rate limiting and a honeypot field to keep the spam bots out.
 
-![Simic Systems about page describing the store and what it carries](/assets/simic-about.png)
+![Simic Systems about page describing the store and what it carries](/assets/simic-about.webp)
 
 ## The Stack
 
@@ -45,7 +45,7 @@ Most of the site is static-first Astro, with React only where there's real inter
 
 Products, prices, and Checkout sessions all live in Stripe. I don't store payment info anywhere in my own infrastructure. Product data is expensive to pull straight from Stripe on every request, so it's cached in a Cloudflare KV namespace and invalidated by a Stripe webhook whenever something changes. Stock and pricing stay fresh within about a minute of a real update, without hammering the Stripe API.
 
-The whole thing, SSR routes, API endpoints, and static assets, runs on Cloudflare Workers instead of a VM or container. It's a different mental model than the Kubernetes-based hosting I use for [my homelab](/work/homelab/), and it's been a nice change of pace: no cluster to babysit, just deploy and go.
+The whole thing, SSR routes, API endpoints, and static assets, runs on Cloudflare Workers instead of a VM or container. It's a different mental model than the Kubernetes-based hosting I use for my homelab, and it's been a nice change of pace: no cluster to babysit, just deploy and go.
 
 Products are defined in a `catalog/products.mjs` file in the repo rather than clicked together in the Stripe dashboard. I can diff catalog changes before they go live and sync them with a script. "Update three prices" went from a manual dashboard chore to a reviewable code change.
 

@@ -1,170 +1,106 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
 
-import ContactCTA from "../components/ContactCTA.astro";
-import Hero from "../components/Hero.astro";
+const skills = [
+  ["Languages", "Rust, Kotlin, Swift, Go, TypeScript, C#, JavaScript, SQL, Python, Bash"],
+  ["Backend", "REST APIs, GraphQL, Node.js, NestJS, ASP.NET Core, Express, PostgreSQL, SQL Server"],
+  ["Frontend", "React, Next.js, Astro"],
+  ["Platform", "AWS, Azure, Kubernetes, Docker, Terraform, CI/CD, Datadog, OpenTelemetry"],
+];
 ---
 
 <BaseLayout
   title="About | Jacob Banghart"
   description="Product Software Engineer at Disney in Los Angeles. Backend and platform engineer working on client SDKs, distributed systems and observability."
 >
-  <div class="stack gap-20">
-    <main class="wrapper about">
-      <Hero
-        title="About"
-        tagline="Thanks for stopping by. Read below to learn more about myself and my background."
-      >
-        <img
-          width="1553"
-          height="873"
-          src="/assets/at-play.webp"
-          alt="Jacob Banghart enjoying a magic convention"
-          class="contain"
-        />
-      </Hero>
+  <section class="block">
+    <h1>About</h1>
+    <p>
+      I'm a Product Software Engineer at Disney in Los Angeles, with 6+ years of
+      experience as a backend and platform engineer. I work on client SDKs, the
+      libraries other teams build into Disney's apps on Android, iOS and web.
+    </p>
+    <p>
+      Before that I worked on the services behind signup, plans and pricing for
+      Disney's streaming apps. I led engineering on features that launched region
+      by region, moved infrastructure and monitoring into Terraform and Datadog,
+      and did my share of on-call. I also spend a lot of time on code review, on
+      getting teams to agree on technical decisions, and on helping engineers use
+      AI tools well.
+    </p>
+    <p>
+      Before Disney, I worked at CNH building business APIs, event-driven
+      systems, and observability tooling across AWS, Azure, Kubernetes, and SQL
+      Server. Earlier in my career, I built full-stack financial software at LMS
+      Project and interactive real-time frontends for autonomous systems.
+    </p>
+  </section>
 
-      <section>
-        <h2 class="section-title">Background</h2>
-        <div class="content">
-          <p>
-            I'm a Product Software Engineer at Disney in Los Angeles, with 6+
-            years of experience as a backend and platform engineer. I work on
-            client SDKs, the libraries other teams build into Disney's apps on
-            Android, iOS and web.
-          </p>
-          <p>
-            Before that I worked on the services behind signup, plans and
-            pricing for Disney's streaming apps. I led engineering on features
-            that launched region by region, moved infrastructure and monitoring
-            into Terraform and Datadog, and did my share of on-call. I also
-            spend a lot of time on code review, on getting teams to agree on
-            technical decisions, and on helping engineers use AI tools well.
-          </p>
-          <p>
-            Before Disney, I worked at CNH building business APIs, event-driven
-            systems, and observability tooling across AWS, Azure, Kubernetes,
-            and SQL Server. Earlier in my career, I built full-stack financial
-            software at LMS Project and interactive real-time frontends for
-            autonomous systems. I completed a Master&apos;s degree in Computer and
-            Information Systems with a specialization in Data Management at
-            Dakota State University.
-          </p>
-        </div>
-      </section>
-      <section>
-        <h2 class="section-title">Education</h2>
-        <div class="content">
-          <p>
-            Masters of Computer Information Systems - Dakota State University
-            (3.55 GPA)
-          </p>
-        </div>
-      </section>
-      <section>
-        <h2 class="section-title">Skills</h2>
-        <div class="content">
-          <ul class="skills-ul">
-            <li>Rust</li>
-            <li>Kotlin</li>
-            <li>Swift</li>
-            <li>Go</li>
-            <li>TypeScript *</li>
-            <li>C#</li>
-            <li>JavaScript</li>
-            <li>SQL</li>
-            <li>Python</li>
-            <li>Bash</li>
-            <li>React</li>
-            <li>REST APIs</li>
-            <li>GraphQL</li>
-            <li>Node.js</li>
-            <li>NestJS</li>
-            <li>ASP.NET Core</li>
-            <li>Next.js</li>
-            <li>PostgreSQL</li>
-            <li>SQL Server</li>
-            <li>AWS</li>
-            <li>Azure</li>
-            <li>Terraform</li>
-            <li>Astro *</li>
-            <li>Express</li>
-            <li>CI/CD *</li>
-            <li>Kubernetes *</li>
-            <li>Docker *</li>
-            <li>Datadog</li>
-            <li>OpenTelemetry</li>
-          </ul>
-        </div>
-        <div class="content">
-          <p>* This site is currently using this technology</p>
-        </div>
-      </section>
-    </main>
+  <section class="block">
+    <h2>What I work with</h2>
+    <dl>
+      {
+        skills.map(([name, list]) => (
+          <div>
+            <dt>{name}</dt>
+            <dd>{list}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </section>
 
-    <ContactCTA />
-  </div>
+  <section class="block">
+    <h2>Education</h2>
+    <p>
+      Master's degree in Computer and Information Systems, specializing in Data
+      Management, at Dakota State University (3.55 GPA).
+    </p>
+  </section>
+
+  <section class="block">
+    <h2>Off work</h2>
+    <p>I play a lot of Magic: The Gathering.</p>
+    <figure class="mangoes">
+      <img
+        src="/assets/home/mangoes.webp"
+        width="1080"
+        height="1440"
+        loading="lazy"
+        alt="Jacob in a wide-brimmed hat and a Stitch shirt, presenting a bunch of mangoes on a tree with both hands"
+      />
+    </figure>
+  </section>
 </BaseLayout>
 
 <style>
-  .about {
-    display: flex;
-    flex-direction: column;
-    gap: 3.5rem;
+  .mangoes {
+    max-width: 460px;
   }
 
-  img {
-    margin-top: 1.5rem;
-    border-radius: 1.5rem;
-    box-shadow: var(--shadow-md);
+  dl {
+    margin: 0;
   }
 
-  section {
-    display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
-    color: var(--gray-200);
+  dl div {
+    display: grid;
+    grid-template-columns: 120px minmax(0, 1fr);
+    gap: 16px;
+    padding: 8px 0;
   }
 
-  .section-title {
-    grid-column-start: 1;
-    font-size: var(--text-xl);
-    color: var(--gray-0);
+  dt {
+    color: var(--muted);
   }
 
-  .content {
-    grid-column: 2 / 4;
+  dd {
+    margin: 0;
   }
 
-  .content :global(a) {
-    text-decoration: 1px solid underline transparent;
-    text-underline-offset: 0.25em;
-    transition: text-decoration-color var(--theme-transition);
-  }
-
-  .content :global(a:hover),
-  .content :global(a:focus) {
-    text-decoration-color: currentColor;
-  }
-
-  @media (min-width: 50em) {
-    .about {
-      display: grid;
-      grid-template-columns: 1fr 60% 1fr;
-    }
-
-    .about > :global(:first-child) {
-      grid-column-start: 2;
-    }
-
-    section {
-      display: contents;
-      font-size: var(--text-lg);
-    }
-    .skills-ul {
-      columns: 2;
-      -webkit-columns: 2;
-      -moz-columns: 2;
+  @media (max-width: 640px) {
+    dl div {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0;
     }
   }
 </style>

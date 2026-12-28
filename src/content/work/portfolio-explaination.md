@@ -4,7 +4,7 @@ publishDate: 2024-12-31 00:00:00
 img: /assets/portfolio.webp
 img_alt: An image of the current site
 description: |
-  A beautiful portfolio for your eyes to feast on
+  Why this site is built with Astro, and how it stopped looking like a template
 tags:
   - Design
   - Open Source
@@ -16,11 +16,13 @@ tags:
   - Fluxcd
 ---
 
+> **Update, December 2026:** the template is gone. This version is plain Astro components and CSS, built with AI coding agents. The notes below describe the first version.
+
 ## Marketing Myself
 A friend of mine recently told me that my personal portfolio was an injustice to my capabilities so this is my first renewed effort in personal marketing!
 
 ## Tech
-This site uses Astro for its static site generation capabilities and markdown for the documents like this one. It is deployed via a docker container running nginx to my own personal K8s cluster with traffic as my ingress. 
+This site uses Astro for its static site generation capabilities and markdown for the documents like this one. It ships as a small nginx container. 
 ### Astro
 Astro offers a few different really cool capabilities for a project like this:   
 - Themes: https://astro.build/themes/

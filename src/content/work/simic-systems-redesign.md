@@ -1,7 +1,7 @@
 ---
 title: "Simic Systems: The Redesign"
 publishDate: 2026-07-08 00:00:00
-img: /assets/simic-redesign-home.png
+img: /assets/simic-redesign-home.webp
 img_alt: The redesigned Simic Systems homepage with dark teal and obsidian editorial theme
 description: |
   Taking the storefront from generic Material dark mode to an editorial design system built on Tailwind v4 and Material 3 color tokens
@@ -22,7 +22,7 @@ The first version of Simic Systems worked. It sold product, checkout was solid, 
 
 So I gutted the front end and rebuilt it around an actual design system instead of a component library's defaults.
 
-![Redesigned Simic Systems homepage](/assets/simic-redesign-home.png)
+![Redesigned Simic Systems homepage](/assets/simic-redesign-home.webp)
 
 ## The Design Language
 
@@ -34,7 +34,7 @@ Color isn't just a palette, it's a full Material 3 token system: primary/seconda
 
 The old site used Material UI's component system and an Emotion-based theme object. The rebuild moved to Tailwind v4, which meant retiring the MUI dark theme in favor of CSS custom properties defined directly in `global.css` and consumed through Tailwind's `@theme` block. Header, footer, hero, product grid, and product detail pages all got rebuilt against the new token set. It's a bigger diff than a typical style pass, seventeen files changed, but the payoff is a design system that lives in one place instead of being negotiated between MUI's theme provider and scattered `sx` props.
 
-![Redesigned product detail page](/assets/simic-redesign-product.png)
+![Redesigned product detail page](/assets/simic-redesign-product.webp)
 
 ## Product Photos, Cleaned Up Client-Side
 
@@ -46,7 +46,7 @@ There's no machine learning here, just flood fill with a couple of deliberate pa
 
 The header went from a standard MUI app bar to a slim, sticky, blurred nav with mono-uppercase links and an underline-on-active state. The footer got restructured around the same token system. The homepage hero picked up the italic serif treatment and a search bar styled to match. Product cards now show stock-level badges, category labels in mono caps, and cutout product art instead of white-boxed thumbnails. Checkout success and cancel pages, the contact form, all of it got pulled into the same visual language instead of being left in the old default styling.
 
-![Redesigned about page](/assets/simic-redesign-about.png)
+![Redesigned about page](/assets/simic-redesign-about.webp)
 
 ## What I'd Do Differently
 

@@ -1,5 +1,6 @@
 ---
 title: My Homelab
+draft: true
 publishDate: 2025-01-01 00:00:00
 img: /assets/traefik-gopher.svg
 img_alt: The flux logo

@@ -1,123 +1,223 @@
 ---
-// Learn about using Astro layouts:
-// https://docs.astro.build/en/core-concepts/layouts/
-
-// Component Imports
-import MainHead from "../components/MainHead.astro";
-import Nav from "../components/Nav.astro";
-import Footer from "../components/Footer.astro";
+import "../styles/global.css";
 
 interface Props {
-  title?: string | undefined;
-  description?: string | undefined;
+  title?: string;
+  description?: string;
 }
 
-const { title, description } = Astro.props;
+const {
+  title = "Jacob Banghart",
+  description = "Jacob Banghart is a Product Software Engineer at Disney in Los Angeles, and builds Back to Safety, ferrotwin and other things.",
+} = Astro.props;
+
+const path = Astro.url.pathname;
+const nav = [
+  { href: "/", label: "Home", current: path === "/" },
+  { href: "/work/", label: "Work", current: path.startsWith("/work") },
+  { href: "/about/", label: "About", current: path.startsWith("/about") },
+];
+
+// On the home page the name is the page's heading; elsewhere the page has its own.
+const Name = path === "/" ? "h1" : "p";
 ---
 
+<!doctype html>
 <html lang="en">
   <head>
-    <MainHead title={title} description={description} />
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta name="theme-color" content="#000000" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link
+      rel="preload"
+      href="/fonts/noto-sans-latin-wght-normal.woff2"
+      as="font"
+      type="font/woff2"
+      crossorigin
+    />
   </head>
   <body>
-    <div class="stack backgrounds">
-      <Nav />
-      <slot />
-      <Footer />
+    <a class="skip" href="#main">Skip to content</a>
+    <div class="page">
+      <header class:list={["rail", { inner: path !== "/" }]}>
+        <nav aria-label="Main">
+          {
+            nav.map((item) => (
+              <a href={item.href} aria-current={item.current ? "page" : undefined}>
+                {item.label}
+              </a>
+            ))
+          }
+        </nav>
+
+        <div class="who">
+          <img
+            class="photo"
+            src="/assets/home/me.webp"
+            width="740"
+            height="740"
+            alt="Jacob Banghart, bearded, in a black cap and black T-shirt"
+          />
+          <Name class="name">Jacob Banghart</Name>
+          <p class="headline">I build the software other engineers build on.</p>
+          <p class="place">Product Software Engineer at Disney, in Los Angeles.</p>
+        </div>
+
+        <div class="contact">
+          <div class="links">
+            <a href="https://github.com/JacobBanghart">GitHub</a>
+            <a href="https://www.linkedin.com/in/jacob-banghart-a32b39155/">LinkedIn</a>
+            <a href="https://www.twitch.tv/jqwop">Twitch</a>
+          </div>
+          <p>
+            If you hate it, tell me:{" "}
+            <a href="mailto:jacobmbanghart@gmail.com">jacobmbanghart@gmail.com</a>
+          </p>
+        </div>
+      </header>
+
+      <main id="main"><slot /></main>
     </div>
-
-    <script>
-      // Add “loaded” class once the document has completely loaded.
-      addEventListener("load", () =>
-        document.documentElement.classList.add("loaded")
-      );
-    </script>
-
-    <style>
-      :root {
-        --_placeholder-bg: linear-gradient(transparent, transparent);
-        --bg-image-main: url("/assets/backgrounds/bg-main-light-800w.webp");
-        --bg-image-main-curves: url("/assets/backgrounds/bg-main-light.svg");
-        --bg-image-subtle-1: var(--_placeholder-bg);
-        --bg-image-subtle-2: var(--_placeholder-bg);
-        --bg-image-footer: var(--_placeholder-bg);
-        --bg-svg-blend-mode: overlay;
-        --bg-blend-mode: darken;
-        --bg-image-aspect-ratio: 2.25;
-        --bg-scale: 1.68;
-        --bg-aspect-ratio: calc(var(--bg-image-aspect-ratio) / var(--bg-scale));
-        --bg-gradient-size: calc(var(--bg-scale) * 100%);
-      }
-
-      :root.theme-dark {
-        --bg-image-main: url("/assets/backgrounds/bg-main-dark-800w.webp");
-        --bg-image-main-curves: url("/assets/backgrounds/bg-main-dark.svg");
-        --bg-svg-blend-mode: darken;
-        --bg-blend-mode: lighten;
-      }
-
-      /* These backgrounds are displayed below the fold, so we lazy load them
-			   once the `.loaded` class has been set.  */
-      :root.loaded {
-        --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-light-800w.webp");
-        --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-light-800w.webp");
-        --bg-image-footer: url("/assets/backgrounds/bg-footer-light-800w.webp");
-      }
-      :root.loaded.theme-dark {
-        --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-dark-800w.webp");
-        --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-dark-800w.webp");
-        --bg-image-footer: url("/assets/backgrounds/bg-footer-dark-800w.webp");
-      }
-
-      @media (min-width: 50em) {
-        :root {
-          --bg-scale: 1;
-          --bg-image-main: url("/assets/backgrounds/bg-main-light-1440w.webp");
-        }
-        :root.theme-dark {
-          --bg-image-main: url("/assets/backgrounds/bg-main-dark-1440w.webp");
-        }
-
-        :root.loaded {
-          --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-light-1440w.webp");
-          --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-light-1440w.webp");
-          --bg-image-footer: url("/assets/backgrounds/bg-footer-light-1440w.webp");
-        }
-        :root.loaded.theme-dark {
-          --bg-image-subtle-1: url("/assets/backgrounds/bg-subtle-1-dark-1440w.webp");
-          --bg-image-subtle-2: url("/assets/backgrounds/bg-subtle-2-dark-1440w.webp");
-          --bg-image-footer: url("/assets/backgrounds/bg-footer-dark-1440w.webp");
-        }
-      }
-
-      .backgrounds {
-        min-height: 100%;
-        isolation: isolate;
-        background:
-					/*noise*/
-          url("/assets/backgrounds/noise.webp") top center/220px repeat,
-          /*footer*/ var(--bg-image-footer) bottom
-            center/var(--bg-gradient-size) no-repeat,
-          /*header1*/ var(--bg-image-main-curves) top
-            center/var(--bg-gradient-size) no-repeat,
-          /*header2*/ var(--bg-image-main) top center/var(--bg-gradient-size)
-            no-repeat,
-          /*base*/ var(--gray-999);
-        background-blend-mode: /*noise*/
-          overlay,
-          /*footer*/ var(--bg-blend-mode),
-          /*header1*/ var(--bg-svg-blend-mode),
-          /*header2*/ normal,
-          /*base*/ normal;
-      }
-      @media (forced-colors: active) {
-        /* Deactivate custom backgrounds for high contrast users. */
-        .backgrounds {
-          background: none;
-          background-blend-mode: none;
-          --bg-gradient-size: none;
-        }
-      }
-    </style>
   </body>
 </html>
+
+<style>
+  .skip {
+    position: absolute;
+    left: -9999px;
+  }
+
+  .skip:focus {
+    left: 12px;
+    top: 12px;
+    z-index: 1;
+    padding: 8px 12px;
+    background: var(--bg);
+  }
+
+  .page {
+    display: grid;
+    grid-template-columns: minmax(360px, 39%) minmax(0, 1fr);
+  }
+
+  .rail {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 26px clamp(26px, 3.2vw, 60px);
+    border-right: 1px solid var(--line);
+    overflow-y: auto;
+  }
+
+  nav {
+    display: flex;
+    gap: 22px;
+    padding-bottom: 14px;
+    border-bottom: 1px solid var(--line);
+  }
+
+  nav a {
+    padding: 4px 0;
+    color: var(--muted);
+    font-weight: 500;
+    text-decoration: none;
+  }
+
+  nav a:hover {
+    color: var(--text);
+  }
+
+  nav a[aria-current] {
+    color: var(--text);
+    font-weight: 700;
+    box-shadow: 0 2px 0 var(--link);
+  }
+
+  .photo {
+    /* Shrinks with the window so the whole column fits a short laptop. */
+    width: min(100%, clamp(170px, 40vh, 420px));
+    aspect-ratio: 1;
+    object-fit: cover;
+    border: 1px solid var(--line);
+  }
+
+  .name {
+    margin: 16px 0 0;
+    font-size: clamp(34px, 2.9vw, 52px);
+    font-weight: 700;
+    line-height: 1.08;
+    letter-spacing: -0.025em;
+  }
+
+  .headline {
+    margin: 10px 0 0;
+    max-width: 26ch;
+    font-size: clamp(19px, 1.45vw, 26px);
+    font-weight: 500;
+    line-height: 1.3;
+  }
+
+  .place {
+    margin: 10px 0 0;
+    color: var(--muted);
+  }
+
+  .contact {
+    padding-top: 14px;
+    border-top: 1px solid var(--line);
+  }
+
+  .contact p {
+    margin: 8px 0 0;
+  }
+
+  main {
+    min-width: 0;
+    max-width: 1240px;
+    padding: 28px clamp(26px, 3.8vw, 72px) 56px;
+  }
+
+  @media (max-width: 960px) {
+    .page {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .rail {
+      position: static;
+      height: auto;
+      padding: 14px 16px 20px;
+      border-right: 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .photo {
+      width: 200px;
+    }
+
+    /* Inner pages on a phone: straight to the content, no portrait. */
+    .inner .photo,
+    .inner .headline,
+    .inner .place,
+    .inner .contact {
+      display: none;
+    }
+
+    .inner .name {
+      margin: 0;
+      font-size: 24px;
+    }
+
+    main {
+      padding: 22px 16px 40px;
+    }
+  }
+</style>
